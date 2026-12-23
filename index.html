@@ -64,13 +64,12 @@
         footer a:hover,
         footer a:active,
         footer a:focus {
-          color: #008cba;
-          opacity: 0.8;
+          color: #007095;
         }
         header a.b,
         footer a.b {
           /*color: #008cba;*/
-          color: hsla(195, 100%, 41%, 1);
+          color: hsla(195, 100%, 32%, 1);
           font-weight: normal;
         }
         header h1 {
@@ -89,11 +88,10 @@
         header h1:hover,
         header h1:active,
         header h1:focus {
-          color: #008cba;
-          opacity: 0.8;
+          color: #007095;
         }
         header h2.sub {
-          color: #999999;
+          color: #737373;
           font-size: 1.1em;
           line-height: 1;
           margin: 0 0 40px;
@@ -123,6 +121,32 @@
     }
     .no-wrap {
       white-space: nowrap;
+    }
+    /* The 320px tiles don't fit below this width: let them shrink, wrap, and grow taller. */
+    @media screen and (max-width: 430px) {
+      .wrapper,
+      .wrap,
+      .wrap .iframeTrigger {
+        min-width: 0;
+      }
+      .wrap {
+        height: auto;
+        margin: 0 0 15px;
+        max-width: 324px;
+        width: 100%;
+      }
+      .wrap .iframeTrigger {
+        box-sizing: border-box;
+        height: auto;
+        min-height: 244px;
+        position: relative;
+      }
+      .wrap .iframeTrigger img {
+        max-width: 100%;
+      }
+      .wrap .no-wrap {
+        white-space: normal;
+      }
     }
     .iframeHeader {
       border-top: 1px solid hsla(195, 100%, 41%, 0.5);
@@ -178,6 +202,9 @@
         transform: scale(1.1, 1.1);
         transition: 0.25s all;
         z-index: 101;
+      }
+      .iframeTrigger:focus {
+        outline-color: rgb(25,150,255);
       }
       .projectData {
         line-height: 1.3;
@@ -259,11 +286,12 @@
       background-color: #ffffff;
       border: 1px solid green;
       border-radius: 25px;
+      color: green;
       cursor: pointer;
       font-size: 0.95em;
       line-height: 1.6;
-      margin-top: 0.25rem;
-      max-width: 75px;
+      margin: 0.25rem 0 0;
+      max-width: 93px;
       padding: 0.5rem;
       position: absolute;
       top: 1rem;
@@ -284,6 +312,10 @@
         background-color: darkgreen;
         color: #ffffff;
       }
+      .toggle-mode:focus-visible {
+        outline: 3px solid rgb(25,150,255);
+        outline-offset: 2px;
+      }
         .show-link {
           display: none;
         }
@@ -299,7 +331,7 @@
       margin: 10px auto 0;
     }
     button, .button {
-      background-color: #008CBA;
+      background-color: #007095;
       border-color: #007095;
       border-radius: 0;
       border-style: solid;
@@ -318,7 +350,7 @@
       text-decoration: none;
       transition: background-color 300ms ease-out;
     }
-    .darkmode button,
+    .darkmode button.devrefs,
     .darkmode .button {
       color: #0000A0;
     }
@@ -344,15 +376,14 @@
 </head>
 <body>
   <div id="BaseBody" class="all-content">
-    <div class="toggle-mode">Toggle Dark Mode</div>
+    <button type="button" class="toggle-mode" aria-pressed="false">Toggle Dark Mode</button>
         <header>
             <div id="header" class="desc">
             <div id="hdrLogo">
-                    <h1 tabindex="0"
+                    <h1
                       onmousedown="this.style.outline='none';"
                       onclick="this.blur(); goToHome(this);"
                       onmouseup="this.style.outline=null;"
-                      alt="Showcase for Keith D Commiskey"
                       title="Showcase for Keith D Commiskey"
                     >Keith D Commiskey</h1>
                     <h2 class="sub">Showcase: <span class="no-wrap">App Developer</span></h2>
@@ -392,7 +423,7 @@
           title="A Fair Guess: guess a number about tomorrow, then come back to see how close you were, and how close everyone was together | A free educational web toy with a daily question."
         >
           <p>A Fair Guess<br><small class="no-wrap">(guess tomorrow's number)</small></p>
-          <img src="images/splash_a-fair-guess-320-222.png" />
+          <img src="images/splash_a-fair-guess-320-222.png" alt="" />
           <div class="projectData">
             [2026 Dec] Nuxt 4: Neon, Cloudflare Workers
           </div>
@@ -404,7 +435,7 @@
           title="Usage Eye: an open source Neon CU-hours forecaster. Log each project's month-to-date compute and see where the month will land."
         >
           <p>Usage Eye: <span class="no-wrap">Neon CU-hours Forecaster <small>(open source)</small></span></p>
-          <img src="images/splash_usage-eye-320-222.png" />
+          <img src="images/splash_usage-eye-320-222.png" alt="" />
           <div class="projectData">
             [2026 Dec] Vue 3, JavaScript, localStorage
           </div>
@@ -416,7 +447,7 @@
           title="The Long Drift: a bottle adrift on real ocean currents, in an ocean everyone shares | A free educational web toy with a daily game."
         >
           <p>The Long Drift<br><small class="no-wrap">(a bottle adrift on real ocean currents)</small></p>
-          <img src="images/splash_the-long-drift-320-222.png" />
+          <img src="images/splash_the-long-drift-320-222.png" alt="" />
           <div class="projectData">
             [2026 Dec] Nuxt 4: Neon, Cloudflare Workers
           </div>
@@ -428,7 +459,7 @@
           title="Clock of Ages: telling time through time. A free educational web toy with puzzles."
         >
           <p>Clock of Ages<br><small class="no-wrap">(telling time through time)</small></p>
-          <img src="images/splash_clock-of-ages-320-222.png" />
+          <img src="images/splash_clock-of-ages-320-222.png" alt="" />
           <div class="projectData">
             [2026 Nov] Nuxt 4, Cloudflare Workers
           </div>
@@ -440,7 +471,7 @@
           title="cruxially. Free educational web toys and puzzles."
         >
           <p>cruxially<br><small class="no-wrap">(Free educational web toys and puzzles)</small></p>
-          <img src="images/splash_cruxially-320-222.png" />
+          <img src="images/splash_cruxially-320-222.png" alt="" />
           <div class="projectData">
             [2026 Oct, Dec] Nuxt 4, Cloudflare Workers
           </div>
@@ -452,7 +483,7 @@
           title="The Singing Orrery: A musical solar system with a daily game | A free educational web toy with puzzles."
         >
           <p>The Singing Orrery <small class="no-wrap">(A musical solar system)</small></p>
-          <img src="images/splash_singing-orrery-320.png" />
+          <img src="images/splash_singing-orrery-320.png" alt="" />
           <div class="projectData">
             [2026 Oct] Nuxt 4: Neon, Clerk, Cloudflare Workers
           </div>
@@ -464,7 +495,7 @@
           title="StoryCore34: A web app devoted to productive and positive thought-provoking shares."
         >
           <p>StoryCore34 <small class="no-wrap">(sharing stories &amp; thoughts)</small></p>
-          <img src="images/splash_sc34_2026_320.png" />
+          <img src="images/splash_sc34_2026_320.png" alt="" />
           <div class="projectData">
             [2026 Sep] Nuxt 4: Neon, Clerk, Cloudflare Workers
           </div>
@@ -476,7 +507,7 @@
           title="A Data Clump Flow Analysis Tool"
         >
           <p>Data Clump <span class="no-wrap">Flow App <small>(open source)</small></span></p>
-          <img src="images/splash_kdcbase_dataflow_320.png" />
+          <img src="images/splash_kdcbase_dataflow_320.png" alt="" />
           <div class="projectData">[2024 Nov <small>(completed)</small>; 2025 Aug <small>(updated)</small>] JavaScript, JSON, localStorage</div>
         </div>
       </div>
@@ -486,7 +517,7 @@
           title="Tic Tac Tuple: An open source, practical prototyping project."
         >
           <p>Tic Tac Tuple: A Practical <span class="no-wrap">Prototyping Project <small>(open source)</small></span></p>
-          <img src="images/splash_kdcbase_tic_tac_tuple_320.png" />
+          <img src="images/splash_kdcbase_tic_tac_tuple_320.png" alt="" />
           <div class="projectData">[2024 Apr - 2024 Jun] Flutter, Flutter Bloc</div>
         </div>
       </div>
@@ -496,7 +527,7 @@
           title="KD-reCall: Mobile App Reminder Collection: Xpired To Be - A reminder app for meds and expirable items. Do you know when your aspirin expires?"
         >
           <p>Mobile App: KD-reCall: <span class="no-wrap">Xpired To Be <small>(Android and iOS)</small></span></p>
-          <img src="images/splash_kdrecall_x2b_320_222.png" />
+          <img src="images/splash_kdrecall_x2b_320_222.png" alt="" />
           <div class="projectData">[2021 Aug - 2021 Sep] Flutter, Dart</div>
         </div>
       </div>
@@ -506,7 +537,7 @@
           title='KD-reCall: Mobile App Reminder Collection: B4-I-Go - A reminder of things to do before an event or occasion.'
         >
           <p>Mobile App: KD-reCall: <span class="no-wrap">B4-I-Go <small>(Android and iOS)</small></span></p>
-          <img src="images/splash_kdrecall_b4_320_222.png" />
+          <img src="images/splash_kdrecall_b4_320_222.png" alt="" />
           <div class="projectData">[2021 Apr - 2021 Aug] Flutter, Dart</div>
         </div>
       </div>
@@ -516,7 +547,7 @@
           title="KD-reCall: Mobile App Reminder Collection: Pilot app (and my first mobile app)."
         >
           <p>Mobile App: KD-reCall: <span class="no-wrap">Hungry on Hand <small>(Android and iOS)</small></span></p>
-          <img src="images/splash_kdrecall_hungry_320_222.png" />
+          <img src="images/splash_kdrecall_hungry_320_222.png" alt="" />
           <div class="projectData">[2020 Jul - 2021 Mar] Flutter, Dart</div>
         </div>
       </div>
@@ -526,7 +557,7 @@
           title="A custom book length classification and word count tool. Quantify your writings."
         >
           <p>Book Length Classification Tool</p>
-          <img src="images/splash_wordcount_320-222.png" />
+          <img src="images/splash_wordcount_320-222.png" alt="" />
           <div class="projectData">[2020 Jan] HTML, CSS, JavaScript</div>
         </div>
       </div>
@@ -536,7 +567,7 @@
           title="JavaScript Informational: Best of the Basics."
         >
           <p>JavaScript Informational</p>
-          <img src="images/splash_infojs_320-222.png" />
+          <img src="images/splash_infojs_320-222.png" alt="" />
           <div class="projectData">[2020 Jan] JavaScript, HTML, CSS</div>
         </div>
       </div>
@@ -546,7 +577,7 @@
           title="Pet Ref App: A customizable reference tool created for veterinarians, their staff, animal educational studies, or for personal pet reference use."
         >
           <p>Pet Ref App</p>
-          <img src="images/splash_pra_320-222.png" />
+          <img src="images/splash_pra_320-222.png" alt="" />
           <div class="projectData">[2019 Jun-Aug] PHP, JavaScript, JSON, PDO/MySQL, Stripe</div>
         </div>
       </div>
@@ -557,7 +588,7 @@
           title="StoryCore34: A web app devoted to productive thought-provoking shares."
         >
           <p>StoryCore34</p>
-          <img src="images/splash_sc34_320.png" />
+          <img src="images/splash_sc34_320.png" alt="" />
           <div class="projectData">[2018; 2025] PHP, JavaScript, JSON, PDO/MySQL</div>
           <!-- <div class="in-development">In Development<br><small>Target: TBD</small></div> -->
           <div class="in-development">Completed<br><small>See: 2026 (above)</small></div>
@@ -569,7 +600,7 @@
           title="A Training Progress SPA and my first PWA."
         >
           <p>Training Progress SPA</p>
-          <img src="images/splash_training_320.jpg" />
+          <img src="images/splash_training_320.jpg" alt="" />
           <div class="projectData">[2018 May-Jul] JavaScript, JSON, CSS3</div>
         </div>
       </div>
@@ -579,7 +610,7 @@
           title="Expired To Be (A Web App (SPA)). A web app in which I married my React alarm app (Done [for Now]) with a Chrome browser extension."
         >
           <p>Expired To Be <small>(A Web App (SPA))</small></p>
-          <img src="images/splash_x2b_320.jpg" />
+          <img src="images/splash_x2b_320.jpg" alt="" />
           <div class="projectData">[2018 Mar-Apr] React, TypeScript, JavaScript</div>
         </div>
       </div>
@@ -589,7 +620,7 @@
           title="Expired To Be - My second and most popular Chrome browser extension (2nd of three).)"
         >
           <p>Expired To Be <small>(A Chrome Extension)</small></p>
-          <img src="images/splash_x2b_320.jpg" />
+          <img src="images/splash_x2b_320.jpg" alt="" />
           <div class="projectData">[2018 Feb] JavaScript, Chrome APIs</div>
         </div>
       </div>
@@ -598,7 +629,7 @@
           title="ICDots (a board game for 2-7 players)."
         >
           <p>ICDots <small>(A board game for 2-7 players)</small></p>
-          <img src="images/splash_icdots_320.jpg" />
+          <img src="images/splash_icdots_320.jpg" alt="" />
           <div class="projectData">[2018 Jan] React, TypeScript, JavaScript</div>
         </div>
       </div>
@@ -607,7 +638,7 @@
           title="Simon 20 (a responsive web app game)"
         >
           <p>Simon 20 <small>(A memory game)</small></p>
-          <img src="images/splash_simon_320.jpg" />
+          <img src="images/splash_simon_320.jpg" alt="" />
           <div class="projectData">[2017 Nov/Dec] React, TypeScript, JavaScript</div>
         </div>
       </div>
@@ -616,7 +647,7 @@
           title="Character Counts (A Chrome Extension)"
         >
           <p>Character Counts <small>(A Chrome Extension)</small></p>
-          <img src="images/splash_character-counts_320.jpg" />
+          <img src="images/splash_character-counts_320.jpg" alt="" />
           <div class="projectData">[2017 Oct] JavaScript</div>
         </div>
       </div>
@@ -625,21 +656,21 @@
           title="Done (for now) (SPA)"
         >
           <p>Done (for now) <small>(SPA)</small></p>
-          <img src="images/splash_done-for-now_320.jpg" />
+          <img src="images/splash_done-for-now_320.jpg" alt="" />
           <div class="projectData">[2017 Jul/Aug] React, TypeScript, JavaScript</div>
         </div>
       </div>
       <div class="wrap">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://KDCinfo.github.io/react-form-input-date-native/" title="Native Date Input (React Component)">
           <p>Native Date Input <small>(React Component)</small></p>
-          <img src="images/splash_react-form-input-date-native_320.jpg" />
+          <img src="images/splash_react-form-input-date-native_320.jpg" alt="" />
           <div class="projectData">[2017 Jun] React, HTML5</div>
         </div>
       </div>
       <div class="wrap">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://KDCinfo.github.io/track-your-cash/" title="Track Your Cash (SPA)">
           <p>Track Your Cash <small>(SPA)</small></p>
-          <img src="images/splash_register_320.jpg" />
+          <img src="images/splash_register_320.jpg" alt="" />
           <div class="projectData">[2017 Jun] React, Redux, RR4</div>
         </div>
       </div>
@@ -648,21 +679,21 @@
       <div class="wrap hidden">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://kdcinfo.com/guessright/" title="Guess Right (SPA)">
           <p>Guess Right <small>(SPA)</small></p>
-          <img src="images/splash_guessright_320.jpg" />
+          <img src="images/splash_guessright_320.jpg" alt="" />
           <div class="projectData">[2017 Apr] Vue 2, Vuex, Vue-Router</div>
         </div>
       </div>
       <div class="wrap hidden">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://kdcinfo.com/pickameal/" title="Pick-a-Meal (Web App)">
           <p>Pick-a-Meal <small>(Web App)</small></p>
-          <img src="images/splash_pickameal_320.jpg" />
+          <img src="images/splash_pickameal_320.jpg" alt="" />
           <div class="projectData">[2016 Dec] Laravel 5.8, JavaScript, Bootstrap</div>
         </div>
       </div>
       <div class="wrap hidden">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://kdcinfo.com/keeptrack/" title="Keep Track! (Web App)">
           <p>Keep Track! <small>(Web App)</small></p>
-          <img src="images/splash_keeptrack_320.jpg" />
+          <img src="images/splash_keeptrack_320.jpg" alt="" />
           <div class="projectData">[2016 Nov] Laravel 5.8, Blade, MySQL</div>
         </div>
       </div>
@@ -671,14 +702,14 @@
       <div class="wrap">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://kdcinfo.com/db/guitarherosongs/" title="Guitar Hero Songs (SPA)">
           <p>Guitar Hero Songs <small>(SPA)</small></p>
-          <img src="images/kdcbase_01.jpg" />
+          <img src="images/kdcbase_01.jpg" alt="" />
           <div class="projectData">[2014 Aug] AngularJS, PHP, MySQL</div>
         </div>
       </div>
       <div class="wrap">
         <div role="link" tabindex="0" class="iframeTrigger" data-src="https://kdcinfo.com/db/movies/" title="Movies, Movies, and Games (SPA)">
           <p>Movies, Movies, and Games <small>(SPA)</small></p>
-          <img src="images/kdcbase_02.jpg" />
+          <img src="images/kdcbase_02.jpg" alt="" />
           <div class="projectData">[2014 Sep] AngularJS, PHP, MySQL</div>
         </div>
       </div>
@@ -818,6 +849,7 @@
       }
 
       function setDarkmode() {
+        document.querySelector('.toggle-mode').setAttribute('aria-pressed', appDB.storeObj.darkmode === "1");
         // document.getElementById('BaseBody').style.backgroundColor = appDB.storeObj.darkmode === "1" ? "#000" : null;
         if (appDB.storeObj.darkmode === "1") {
           document.getElementById('BaseBody').classList.add('darkmode');
@@ -850,12 +882,12 @@
 
         // https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/Using_the_link_role
         const sap = {ui:{keycodes:{SPACE:32, ENTER:13 }}};
-        $('.toggle-mode').on('mouseup', function(e) {
+        $('.toggle-mode').on('click', function(e) {
           toggleDarkmode();
         });
 
         // $('.iframeTrigger').on('selectstart mouseup keydown', function (e) {
-        $('.iframeTrigger').on('mouseup keydown', function (e) {
+        $('.iframeTrigger').on('click keydown', function (e) {
 
           // console.log('keyCode', e, e.type, e.keyCode);
 
@@ -873,7 +905,7 @@
                 // because it feels like you're actually on that app's site,
                 // I felt folks would begin actually navigating inside the <frame>.
             }
-            $(this).blur();
+            if (e.type != 'keydown') { $(this).blur(); } // Keyboard users keep their place.
             return false;
           }
         });
